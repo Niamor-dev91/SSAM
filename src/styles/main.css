@@ -1,0 +1,136 @@
+:root {
+  --color-bg: #050510;
+  --color-text: #e8e8f0;
+  --color-muted: #8888a0;
+  --color-accent: #ffd54a;
+  --panel-bg: rgba(12, 12, 28, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --radius: 10px;
+  --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+}
+
+.scene-container {
+  position: fixed;
+  inset: 0;
+}
+
+.scene-container canvas {
+  display: block;
+}
+
+.hud {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud--top {
+  top: 1rem;
+  left: 1.25rem;
+}
+
+.hud__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  color: var(--color-accent);
+}
+
+.hud__subtitle {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hud--panel {
+  top: 1rem;
+  right: 1.25rem;
+  min-width: 220px;
+  max-width: 300px;
+  padding: 1rem 1.25rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+}
+
+.hud--panel:empty {
+  display: none;
+}
+
+.hud__body-name {
+  font-size: 1.2rem;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.hud__facts {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.hud__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hud__facts dt {
+  color: var(--color-muted);
+}
+
+.hud__facts dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud--controls {
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+}
+
+.controls__btn,
+.controls__select {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.controls__btn:hover,
+.controls__select:hover {
+  background: rgba(255, 255, 255, 0.14);
+}

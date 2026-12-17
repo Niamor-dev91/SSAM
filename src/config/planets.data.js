@@ -1,0 +1,89 @@
+// Pure data describing the solar system bodies.
+// Distances in AU, radii in km, periods in Earth days.
+// Colors are hex numbers ready for THREE.Color.
+
+export const SUN = {
+  name: 'Sun',
+  radiusKm: 696340,
+  color: 0xffd54a,
+  emissive: 0xffaa00,
+  rotationPeriodDays: 25.4,
+};
+
+export const PLANETS = [
+  {
+    name: 'Mercury',
+    distanceAU: 0.39,
+    radiusKm: 2439.7,
+    color: 0xb0a79f,
+    orbitalPeriodDays: 88,
+    rotationPeriodDays: 58.6,
+  },
+  {
+    name: 'Venus',
+    distanceAU: 0.72,
+    radiusKm: 6051.8,
+    color: 0xe8c47c,
+    orbitalPeriodDays: 224.7,
+    rotationPeriodDays: 243, // retrograde, kept positive for simplicity
+  },
+  {
+    name: 'Earth',
+    distanceAU: 1.0,
+    radiusKm: 6371,
+    color: 0x4f8fdd,
+    orbitalPeriodDays: 365.25,
+    rotationPeriodDays: 1,
+    hasMoon: true,
+  },
+  {
+    name: 'Mars',
+    distanceAU: 1.52,
+    radiusKm: 3389.5,
+    color: 0xd1603d,
+    orbitalPeriodDays: 687,
+    rotationPeriodDays: 1.03,
+  },
+  {
+    name: 'Jupiter',
+    distanceAU: 5.2,
+    radiusKm: 69911,
+    color: 0xd8b28c,
+    orbitalPeriodDays: 4332.6,
+    rotationPeriodDays: 0.41,
+    hasRings: false,
+  },
+  {
+    name: 'Saturn',
+    distanceAU: 9.58,
+    radiusKm: 58232,
+    color: 0xe6d3a3,
+    orbitalPeriodDays: 10759,
+    rotationPeriodDays: 0.45,
+    hasRings: true,
+  },
+  {
+    name: 'Uranus',
+    distanceAU: 19.2,
+    radiusKm: 25362,
+    color: 0x9fe3e8,
+    orbitalPeriodDays: 30688,
+    rotationPeriodDays: 0.72,
+  },
+  {
+    name: 'Neptune',
+    distanceAU: 30.05,
+    radiusKm: 24622,
+    color: 0x5a7bd8,
+    orbitalPeriodDays: 60182,
+    rotationPeriodDays: 0.67,
+  },
+];
+
+export const MOON = {
+  name: 'Moon',
+  radiusKm: 1737.4,
+  color: 0xcfcfcf,
+  distanceFromPlanetAU: 0.00257, // scaled separately around Earth
+  orbitalPeriodDays: 27.3,
+};
