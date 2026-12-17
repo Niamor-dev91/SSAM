@@ -24,6 +24,7 @@ export class CelestialBody {
       texture.colorSpace = THREE.SRGBColorSpace;
       material.map = texture;
       material.color = new THREE.Color(0xffffff); // texture carries the colors
+      material.needsUpdate = true;
     }
 
     this.mesh = new THREE.Mesh(new THREE.SphereGeometry(this.radius, 64, 48), material);
