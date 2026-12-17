@@ -1,10 +1,21 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { CAMERA_FOV, CAMERA_NEAR, CAMERA_FAR, CAMERA_START_POSITION } from '../config/constants.js';
+import {
+  CAMERA_FOV,
+  CAMERA_NEAR,
+  CAMERA_FAR,
+  CAMERA_START_POSITION,
+  CONTROLS_MIN_DISTANCE,
+  CONTROLS_MAX_DISTANCE,
+  CONTROLS_ZOOM_SPEED,
+  CONTROLS_ROTATE_SPEED,
+  CONTROLS_PAN_SPEED,
+  CONTROLS_KEY_PAN_SPEED,
+} from '../config/constants.js';
 
 /**
  * Perspective camera + orbit controls.
- * Exposes reset() to go back to the initial viewpoint.
+ * Wide zoom range, fast rotate/zoom/pan, arrow keys to pan.
  */
 export class CameraRig {
   constructor(container) {
@@ -19,18 +30,19 @@ export class CameraRig {
     this.controls = new OrbitControls(this.camera, container);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
-    this.controls.minDistance = 5;
-    this.controls.maxDistance = 400;
+    this.controls.minDistance = CONTROLS_MIN_DISTANCE;
+    this.controls.maxDistance = CONTROLS_MAX_DISTANCE;
+    this.controls.zoomSpeed = CONTROLS_ZOOM_SPEED;
+    this.controls.rotateSpeed = CONTROLS_ROTATE_SPEED;
+    this.controls.panSpeed = CONTROLS_PAN_SPEED;
+    this.controls.screenSpacePanning = false;
+
+    // Arrow keys pan the camera quickly.
+    this.controls.listenToKeyEvents(window);
+    this.controls.keyPanSpeed = CONTROLS_KEY_PAN_SPEED;
 
     this.initialPosition = this.camera.position.clone();
     this.initialTarget = new THREE.Vector3(0, 0, 0);
-
-    this.handleResize = this.handleResize.bind(this);
-    window.addEventListener('resize', this.handleResize);
-  }
-
-  handleResize() {
-    // aspect is updated by App via setAspect on resize
   }
 
   setAspect(width, height) {
@@ -46,5 +58,9 @@ export class CameraRig {
     this.camera.position.copy(this.initialPosition);
     this.controls.target.copy(this.initialTarget);
     this.controls.update();
+  }
+
+  dispose() {
+    this.controls.dispose();
   }
 }

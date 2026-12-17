@@ -6,9 +6,9 @@ import { kmToRadius } from './units.js';
  * Purely presentational — motion is applied by SolarSystem.
  */
 export class CelestialBody {
-  constructor(data, { emissive = false, ring = false } = {}) {
+  constructor(data, { emissive = false, ring = false, radiusOverride = null } = {}) {
     this.data = data;
-    this.radius = kmToRadius(data.radiusKm);
+    this.radius = radiusOverride ?? kmToRadius(data.radiusKm);
 
     const material = emissive
       ? new THREE.MeshBasicMaterial({ color: data.color })

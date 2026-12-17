@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { SUN, PLANETS, MOON } from '../config/planets.data.js';
+import { SUN_RADIUS_UNITS } from '../config/constants.js';
 import { CelestialBody } from './CelestialBody.js';
 import { OrbitLine } from './OrbitLine.js';
 import { orbitPosition, rotationAngle, orbitalAngle } from './units.js';
@@ -17,7 +18,7 @@ export class SolarSystem {
     this.group.name = 'solar-system';
     this.planets = []; // { body, data, moon? }
 
-    this.sun = new CelestialBody(SUN, { emissive: true });
+    this.sun = new CelestialBody(SUN, { emissive: true, radiusOverride: SUN_RADIUS_UNITS });
     this.group.add(this.sun.mesh);
     this.addLights();
 

@@ -14,7 +14,7 @@ describe('auToUnits', () => {
 
 describe('kmToRadius', () => {
   it('scales km by RADIUS_SCALE', () => {
-    expect(kmToRadius(4000)).toBeCloseTo(4000 * RADIUS_SCALE);
+    expect(kmToRadius(20000)).toBeCloseTo(20000 * RADIUS_SCALE);
   });
 
   it('never goes below the visibility floor', () => {
