@@ -32,6 +32,8 @@ export const PLANETS = [
     distanceAU: 1.0,
     radiusKm: 6371,
     color: 0x4f8fdd,
+    texture: 'textures/earth.jpg', // real equirectangular day map (oceans + continents)
+    axialTiltDeg: 23.4, // real axial tilt
     orbitalPeriodDays: 365.25,
     rotationPeriodDays: 1,
     hasMoon: true,

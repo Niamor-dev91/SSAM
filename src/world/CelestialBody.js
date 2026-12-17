@@ -2,8 +2,9 @@ import * as THREE from 'three';
 import { sunRelativeRadius } from './units.js';
 
 /**
- * A 3D celestial body: sphere mesh with optional emissive material and rings.
- * Sizes use the real ratio against the sun. Motion is applied by SolarSystem.
+ * A 3D celestial body: sphere mesh with optional texture, emissive material
+ * and rings. Sizes use the real ratio against the sun.
+ * Motion is applied by SolarSystem.
  */
 export class CelestialBody {
   constructor(data, { emissive = false, ring = false, radiusOverride = null } = {}) {
@@ -14,13 +15,24 @@ export class CelestialBody {
       ? new THREE.MeshBasicMaterial({ color: data.color })
       : new THREE.MeshStandardMaterial({
           color: data.color,
-          roughness: 0.9,
+          roughness: 0.75,
           metalness: 0.05,
         });
 
-    this.mesh = new THREE.Mesh(new THREE.SphereGeometry(this.radius, 48, 32), material);
+    if (data.texture) {
+      const texture = new THREE.TextureLoader().load(data.texture);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      material.map = texture;
+      material.color = new THREE.Color(0xffffff); // texture carries the colors
+    }
+
+    this.mesh = new THREE.Mesh(new THREE.SphereGeometry(this.radius, 64, 48), material);
     this.mesh.name = data.name;
     this.mesh.userData.body = this;
+
+    if (data.axialTiltDeg) {
+      this.mesh.rotation.z = THREE.MathUtils.degToRad(data.axialTiltDeg);
+    }
 
     if (ring) {
       this.addRings();
