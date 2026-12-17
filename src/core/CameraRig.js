@@ -46,23 +46,26 @@ export class CameraRig {
     this.initialPosition = this.camera.position.clone();
     this.initialTarget = new THREE.Vector3(0, 0, 0);
 
-    this.focusObject = null;
+    this.focusTarget = null;
     this.lastFocusPos = null;
   }
 
   /**
-   * Focus on an object: place the camera on the side opposite the sun
-   * (sun at origin) so the sun appears behind the object, then track it.
+   * Focus on a target { mesh, anchor }: place the camera on the side of the
+   * object opposite to its anchor, so the anchor appears behind it
+   * (sun behind planets, Earth behind the Moon), then track the object.
    */
-  focusOn(object) {
-    this.focusObject = object;
+  focusOn(target) {
+    this.focusTarget = target;
     this.lastFocusPos = null;
 
-    const objPos = object.position;
-    const dist = this.focusDistance(object);
-    if (objPos.lengthSq() > 1e-6) {
-      const awayFromSun = objPos.clone().normalize(); // object -> away from sun
-      this.camera.position.copy(objPos).addScaledVector(awayFromSun, dist);
+    const mesh = target.mesh;
+    const objPos = mesh.getWorldPosition(new THREE.Vector3());
+    const dist = this.focusDistance(mesh);
+    if (target.anchor) {
+      const anchorPos = target.anchor.getWorldPosition(new THREE.Vector3());
+      const awayFromAnchor = objPos.clone().sub(anchorPos).normalize();
+      this.camera.position.copy(objPos).addScaledVector(awayFromAnchor, dist);
     } else {
       this.camera.position.copy(this.initialPosition);
     }
@@ -70,13 +73,13 @@ export class CameraRig {
     this.controls.update();
   }
 
-  focusDistance(object) {
-    const radius = object.userData?.body?.radius ?? 10;
-    return Math.max(radius * 12, 30);
+  focusDistance(mesh) {
+    const radius = mesh.userData?.body?.radius ?? 10;
+    return Math.max(radius * 12, 5);
   }
 
   clearFocus() {
-    this.focusObject = null;
+    this.focusTarget = null;
     this.lastFocusPos = null;
   }
 
@@ -86,8 +89,8 @@ export class CameraRig {
   }
 
   update() {
-    if (this.focusObject) {
-      const objPos = this.focusObject.position;
+    if (this.focusTarget) {
+      const objPos = this.focusTarget.mesh.getWorldPosition(new THREE.Vector3());
       if (this.lastFocusPos) {
         // Follow the object's translation, keeping the user's viewing offset.
         const delta = objPos.clone().sub(this.lastFocusPos);

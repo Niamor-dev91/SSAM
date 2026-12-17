@@ -49,10 +49,11 @@ describe('sunRelativeDistance', () => {
     expect(sunRelativeDistance(MOON.distanceKm)).toBeCloseTo(expected);
   });
 
-  it('puts the moon outside Earth (real ratio: ~60 Earth radii)', () => {
+  it('puts the moon at the real Earth-Moon distance ratio (~60 Earth radii)', () => {
     const moonDist = sunRelativeDistance(MOON.distanceKm);
     const earthRadius = sunRelativeRadius(6371);
-    expect(moonDist).toBeGreaterThan(earthRadius * 10);
+    expect(moonDist / earthRadius).toBeCloseTo(MOON.distanceKm / 6371, 1);
+    expect(moonDist / earthRadius).toBeCloseTo(60.3, 0);
   });
 });
 

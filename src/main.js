@@ -6,6 +6,8 @@ import { Hud } from './ui/Hud.js';
 import { Controls } from './ui/Controls.js';
 import { Picker } from './ui/Picker.js';
 
+const DEFAULT_FOCUS_LABEL = 'Sun (overview) — press Space to focus a planet';
+
 function bootstrap() {
   const container = document.getElementById('scene-container');
   const hudElement = document.getElementById('hud');
@@ -31,18 +33,30 @@ function bootstrap() {
     }
   );
 
+  // Space cycles the camera focus: Sun -> Mercury -> ... -> Earth -> Moon ->
+  // Mars -> ... -> Neptune -> Sun.
+  const cycler = new FocusCycler(solarSystem.getFocusTargets());
+  const focusNext = () => {
+    const target = cycler.next();
+    if (target.anchor === null) {
+      app.cameraRig.reset();
+      hud.setFocus(DEFAULT_FOCUS_LABEL);
+    } else {
+      app.cameraRig.focusOn(target);
+      hud.setFocus(`${target.label} — Space for next`);
+    }
+  };
+
   new Controls(controlsElement, {
     onTogglePause: () => app.loop.togglePause(),
     onSpeedChange: (speed) => app.loop.setSpeed(speed),
     onResetCamera: () => {
       app.cameraRig.reset();
       cycler.reset();
-      hud.setFocus('Sun (overview) — press Space to focus a planet');
+      hud.setFocus(DEFAULT_FOCUS_LABEL);
     },
   });
 
-  // Space cycles the camera focus: Sun -> Mercury -> ... -> Neptune -> Sun.
-  const cycler = new FocusCycler(solarSystem.getFocusables());
   window.addEventListener('keydown', (event) => {
     if (event.code !== 'Space') {
       return;
@@ -52,14 +66,7 @@ function bootstrap() {
       return;
     }
     event.preventDefault();
-    const target = cycler.next();
-    if (target === solarSystem.sun.mesh) {
-      app.cameraRig.reset();
-      hud.setFocus('Sun (overview) — press Space to focus a planet');
-    } else {
-      app.cameraRig.focusOn(target);
-      hud.setFocus(`${target.name} — Space for next`);
-    }
+    focusNext();
   });
 
   app.start();

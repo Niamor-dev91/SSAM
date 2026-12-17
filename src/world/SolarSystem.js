@@ -78,10 +78,22 @@ export class SolarSystem {
   }
 
   /**
-   * Focus targets in cycling order: sun first (overview), then planets
-   * from closest to farthest (PLANETS is sorted by distanceAU).
+   * Focus targets in cycling order: sun first (overview), then planets from
+   * closest to farthest, each followed by its moon if any. `anchor` is the
+   * body the camera looks past (sun for planets, parent planet for moons).
    */
-  getFocusables() {
-    return this.getPickables();
+  getFocusTargets() {
+    const targets = [{ mesh: this.sun.mesh, anchor: null, label: 'Sun' }];
+    for (const entry of this.planets) {
+      targets.push({ mesh: entry.body.mesh, anchor: this.sun.mesh, label: entry.data.name });
+      if (entry.moon) {
+        targets.push({
+          mesh: entry.moon.body.mesh,
+          anchor: entry.body.mesh,
+          label: `${entry.data.name} — Moon`,
+        });
+      }
+    }
+    return targets;
   }
 }
