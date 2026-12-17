@@ -16,6 +16,8 @@ import {
 /**
  * Perspective camera + orbit controls.
  * Wide zoom range, fast rotate/zoom/pan, arrow keys to pan.
+ * Can follow a focus object (planet): the camera tracks it and keeps the
+ * sun in the background on focus.
  */
 export class CameraRig {
   constructor(container) {
@@ -43,6 +45,39 @@ export class CameraRig {
 
     this.initialPosition = this.camera.position.clone();
     this.initialTarget = new THREE.Vector3(0, 0, 0);
+
+    this.focusObject = null;
+    this.lastFocusPos = null;
+  }
+
+  /**
+   * Focus on an object: place the camera on the side opposite the sun
+   * (sun at origin) so the sun appears behind the object, then track it.
+   */
+  focusOn(object) {
+    this.focusObject = object;
+    this.lastFocusPos = null;
+
+    const objPos = object.position;
+    const dist = this.focusDistance(object);
+    if (objPos.lengthSq() > 1e-6) {
+      const awayFromSun = objPos.clone().normalize(); // object -> away from sun
+      this.camera.position.copy(objPos).addScaledVector(awayFromSun, dist);
+    } else {
+      this.camera.position.copy(this.initialPosition);
+    }
+    this.controls.target.copy(objPos);
+    this.controls.update();
+  }
+
+  focusDistance(object) {
+    const radius = object.userData?.body?.radius ?? 10;
+    return Math.max(radius * 12, 30);
+  }
+
+  clearFocus() {
+    this.focusObject = null;
+    this.lastFocusPos = null;
   }
 
   setAspect(width, height) {
@@ -51,10 +86,21 @@ export class CameraRig {
   }
 
   update() {
+    if (this.focusObject) {
+      const objPos = this.focusObject.position;
+      if (this.lastFocusPos) {
+        // Follow the object's translation, keeping the user's viewing offset.
+        const delta = objPos.clone().sub(this.lastFocusPos);
+        this.camera.position.add(delta);
+      }
+      this.lastFocusPos = objPos.clone();
+      this.controls.target.copy(objPos);
+    }
     this.controls.update();
   }
 
   reset() {
+    this.clearFocus();
     this.camera.position.copy(this.initialPosition);
     this.controls.target.copy(this.initialTarget);
     this.controls.update();

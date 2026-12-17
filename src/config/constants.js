@@ -30,9 +30,6 @@ export const SPEED_MULTIPLIERS = [1, 10, 100, 1000, 10000, 100000];
 /** Default speed multiplier on load. */
 export const DEFAULT_SPEED_MULTIPLIER = 1000;
 
-/** Star field density. */
-export const STAR_COUNT = 4000;
-
 /** Camera defaults. */
 export const CAMERA_FOV = 55;
 export const CAMERA_NEAR = 1;

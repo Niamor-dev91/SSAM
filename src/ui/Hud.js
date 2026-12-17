@@ -2,9 +2,16 @@
  * DOM overlay showing information about the hovered body.
  */
 export class Hud {
-  constructor(element) {
+  constructor(element, focusElement) {
     this.element = element;
+    this.focusElement = focusElement;
     this.currentName = null;
+  }
+
+  setFocus(name) {
+    if (this.focusElement) {
+      this.focusElement.textContent = `🎯 ${name}`;
+    }
   }
 
   showBody(body) {

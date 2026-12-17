@@ -76,4 +76,12 @@ export class SolarSystem {
   getPickables() {
     return [this.sun.mesh, ...this.planets.map((p) => p.body.mesh)];
   }
+
+  /**
+   * Focus targets in cycling order: sun first (overview), then planets
+   * from closest to farthest (PLANETS is sorted by distanceAU).
+   */
+  getFocusables() {
+    return this.getPickables();
+  }
 }

@@ -58,6 +58,12 @@ body {
   text-transform: uppercase;
 }
 
+.hud__focus {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+
 .hud--panel {
   top: 1rem;
   right: 1.25rem;
