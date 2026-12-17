@@ -84,6 +84,6 @@ export const MOON = {
   name: 'Moon',
   radiusKm: 1737.4,
   color: 0xcfcfcf,
-  distanceFromPlanetAU: 0.00257, // scaled separately around Earth
+  distanceKm: 384400, // real Earth-Moon distance, converted with the sun-relative scale
   orbitalPeriodDays: 27.3,
 };

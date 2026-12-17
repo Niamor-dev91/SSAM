@@ -3,10 +3,10 @@ import { SUN, PLANETS, MOON } from '../config/planets.data.js';
 import { SUN_RADIUS_UNITS } from '../config/constants.js';
 import { CelestialBody } from './CelestialBody.js';
 import { OrbitLine } from './OrbitLine.js';
-import { orbitPosition, rotationAngle, orbitalAngle } from './units.js';
+import { orbitPosition, rotationAngle, orbitalAngle, sunRelativeDistance } from './units.js';
 
-/** Distance (scene units) of the moon from Earth, exaggerated for visibility. */
-const MOON_ORBIT_RADIUS = 2.2;
+/** Real Earth-Moon distance converted with the sun-relative scale. */
+const MOON_ORBIT_RADIUS = sunRelativeDistance(MOON.distanceKm);
 
 /**
  * Builds and animates the whole solar system.

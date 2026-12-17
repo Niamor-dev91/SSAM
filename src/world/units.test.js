@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { auToUnits, kmToRadius, orbitalAngle, orbitPosition, rotationAngle } from './units.js';
-import { UNITS_PER_AU, RADIUS_SCALE, MIN_VISIBLE_RADIUS } from '../config/constants.js';
+import {
+  auToUnits,
+  sunRelativeRadius,
+  sunRelativeDistance,
+  orbitalAngle,
+  orbitPosition,
+  rotationAngle,
+} from './units.js';
+import { UNITS_PER_AU, SUN_RADIUS_UNITS, MIN_VISIBLE_RADIUS } from '../config/constants.js';
+import { SUN, PLANETS, MOON } from '../config/planets.data.js';
 
 describe('auToUnits', () => {
   it('converts 1 AU using the scale factor', () => {
@@ -12,13 +20,39 @@ describe('auToUnits', () => {
   });
 });
 
-describe('kmToRadius', () => {
-  it('scales km by RADIUS_SCALE', () => {
-    expect(kmToRadius(20000)).toBeCloseTo(20000 * RADIUS_SCALE);
+describe('sunRelativeRadius', () => {
+  it('keeps the real ratio against the sun', () => {
+    // Jupiter's real radius is ~10% of the sun's.
+    const jupiter = PLANETS.find((p) => p.name === 'Jupiter');
+    const ratio = jupiter.radiusKm / SUN.radiusKm;
+    expect(sunRelativeRadius(jupiter.radiusKm)).toBeCloseTo(SUN_RADIUS_UNITS * ratio);
   });
 
-  it('never goes below the visibility floor', () => {
-    expect(kmToRadius(1)).toBe(MIN_VISIBLE_RADIUS);
+  it('gives the sun itself SUN_RADIUS_UNITS', () => {
+    expect(sunRelativeRadius(SUN.radiusKm)).toBeCloseTo(SUN_RADIUS_UNITS);
+  });
+
+  it('never goes below the picking floor', () => {
+    expect(sunRelativeRadius(1)).toBe(MIN_VISIBLE_RADIUS);
+  });
+
+  it('orders planets by real size (Jupiter > Earth > Mercury)', () => {
+    const byName = Object.fromEntries(PLANETS.map((p) => [p.name, p.radiusKm]));
+    expect(sunRelativeRadius(byName.Jupiter)).toBeGreaterThan(sunRelativeRadius(byName.Earth));
+    expect(sunRelativeRadius(byName.Earth)).toBeGreaterThanOrEqual(sunRelativeRadius(byName.Mercury));
+  });
+});
+
+describe('sunRelativeDistance', () => {
+  it('converts the Earth-Moon distance with the sun scale', () => {
+    const expected = (SUN_RADIUS_UNITS * MOON.distanceKm) / SUN.radiusKm;
+    expect(sunRelativeDistance(MOON.distanceKm)).toBeCloseTo(expected);
+  });
+
+  it('puts the moon outside Earth (real ratio: ~60 Earth radii)', () => {
+    const moonDist = sunRelativeDistance(MOON.distanceKm);
+    const earthRadius = sunRelativeRadius(6371);
+    expect(moonDist).toBeGreaterThan(earthRadius * 10);
   });
 });
 

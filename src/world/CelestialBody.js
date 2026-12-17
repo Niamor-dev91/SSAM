@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { kmToRadius } from './units.js';
+import { sunRelativeRadius } from './units.js';
 
 /**
  * A 3D celestial body: sphere mesh with optional emissive material and rings.
- * Purely presentational — motion is applied by SolarSystem.
+ * Sizes use the real ratio against the sun. Motion is applied by SolarSystem.
  */
 export class CelestialBody {
   constructor(data, { emissive = false, ring = false, radiusOverride = null } = {}) {
     this.data = data;
-    this.radius = radiusOverride ?? kmToRadius(data.radiusKm);
+    this.radius = radiusOverride ?? sunRelativeRadius(data.radiusKm);
 
     const material = emissive
       ? new THREE.MeshBasicMaterial({ color: data.color })
