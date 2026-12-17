@@ -18,8 +18,17 @@ export const SUN_RADIUS_UNITS = 80;
 /** Picking floor: below this a body is a dot, but still hoverable. */
 export const MIN_VISIBLE_RADIUS = 0.05;
 
-/** Base time speed: 1 real second = TIME_SCALE simulation days. */
-export const TIME_SCALE = 2;
+/**
+ * Real-time base: 1 real second = 1 real second = 1/86400 of a day.
+ * The UI speed multiplier is applied on top of this.
+ */
+export const REAL_TIME_DAYS_PER_SECOND = 1 / 86400;
+
+/** Speed multipliers offered in the UI (relative to real time). */
+export const SPEED_MULTIPLIERS = [1, 10, 100, 1000, 10000, 100000];
+
+/** Default speed multiplier on load. */
+export const DEFAULT_SPEED_MULTIPLIER = 1000;
 
 /** Star field density. */
 export const STAR_COUNT = 4000;

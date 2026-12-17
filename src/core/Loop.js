@@ -1,4 +1,5 @@
-import { TIME_SCALE } from '../config/constants.js';
+import { daysElapsed } from './timeScale.js';
+import { DEFAULT_SPEED_MULTIPLIER } from '../config/constants.js';
 
 /**
  * Animation loop with pause and adjustable time speed.
@@ -9,7 +10,7 @@ export class Loop {
   constructor(tick) {
     this.tick = tick;
     this.paused = false;
-    this.speed = 1; // user multiplier on top of TIME_SCALE
+    this.speed = DEFAULT_SPEED_MULTIPLIER; // multiplier on top of real time
     this.elapsedDays = 0;
     this.lastTime = null;
     this.rafId = null;
@@ -34,7 +35,7 @@ export class Loop {
 
     let deltaDays = 0;
     if (!this.paused) {
-      deltaDays = (deltaMs / 1000) * TIME_SCALE * this.speed;
+      deltaDays = daysElapsed(deltaMs, this.speed);
       this.elapsedDays += deltaDays;
     }
 

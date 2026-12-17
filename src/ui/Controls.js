@@ -1,3 +1,5 @@
+import { SPEED_MULTIPLIERS, DEFAULT_SPEED_MULTIPLIER } from '../config/constants.js';
+
 /**
  * Bottom control bar: pause/play, time speed, camera reset.
  */
@@ -28,18 +30,15 @@ export class Controls {
     const select = document.createElement('select');
     select.className = 'controls__select';
     select.setAttribute('aria-label', 'Time speed');
-    const speeds = [
-      [0.25, '0.25×'],
-      [1, '1×'],
-      [4, '4×'],
-      [16, '16×'],
-      [64, '64×'],
-    ];
+    const speeds = SPEED_MULTIPLIERS.map((m) => [
+      m,
+      m === 1 ? '1× (real time)' : `${m.toLocaleString('en-US')}×`,
+    ]);
     for (const [value, label] of speeds) {
       const option = document.createElement('option');
       option.value = String(value);
       option.textContent = label;
-      if (value === 1) {
+      if (value === DEFAULT_SPEED_MULTIPLIER) {
         option.selected = true;
       }
       select.appendChild(option);
