@@ -4,6 +4,8 @@ import {
   sunRelativeRadius,
   sunRelativeDistance,
   orbitalAngle,
+  ellipsePoint,
+  solveKeplerEquation,
   orbitPosition,
   rotationAngle,
 } from './units.js';
@@ -71,17 +73,69 @@ describe('orbitalAngle', () => {
   });
 });
 
+describe('solveKeplerEquation', () => {
+  it('returns the mean anomaly for a circular orbit', () => {
+    expect(solveKeplerEquation(1.2, 0)).toBeCloseTo(1.2);
+  });
+
+  it('solves Kepler equation for an elliptical orbit', () => {
+    const meanAnomaly = 1.2;
+    const eccentricity = 0.2;
+    const anomaly = solveKeplerEquation(meanAnomaly, eccentricity);
+    expect(anomaly - eccentricity * Math.sin(anomaly)).toBeCloseTo(meanAnomaly);
+  });
+});
+
+describe('ellipsePoint', () => {
+  it('places the Sun at a focus of the ellipse', () => {
+    const pos = ellipsePoint(1, 0.5, 0);
+    expect(pos.x).toBeCloseTo(auToUnits(0.5));
+    expect(pos.z).toBeCloseTo(0);
+  });
+
+  it('uses the semi-minor axis on the Z axis', () => {
+    const pos = ellipsePoint(1, 0.5, Math.PI / 2);
+    expect(pos.x).toBeCloseTo(-auToUnits(0.5));
+    expect(pos.z).toBeCloseTo(auToUnits(Math.sqrt(1 - 0.5 ** 2)));
+  });
+});
+
 describe('orbitPosition', () => {
-  it('starts on the +X axis at t=0', () => {
-    const pos = orbitPosition(1, 0, 365);
+  it('starts on the +X axis at t=0 for a circular orbit', () => {
+    const pos = orbitPosition({ distanceAU: 1, eccentricity: 0, orbitalPeriodDays: 365 }, 0);
     expect(pos.x).toBeCloseTo(auToUnits(1));
     expect(pos.z).toBeCloseTo(0);
   });
 
-  it('is on the -X axis after half a period', () => {
-    const pos = orbitPosition(1, 182.5, 365);
+  it('is on the -X axis after half a period for a circular orbit', () => {
+    const pos = orbitPosition({ distanceAU: 1, eccentricity: 0, orbitalPeriodDays: 365 }, 182.5);
     expect(pos.x).toBeCloseTo(-auToUnits(1));
     expect(pos.z).toBeCloseTo(0, 5);
+  });
+
+  it('reaches perihelion and aphelion at half-period intervals', () => {
+    const data = { distanceAU: 1, eccentricity: 0.5, orbitalPeriodDays: 365 };
+    const perihelion = orbitPosition(data, 0);
+    const aphelion = orbitPosition(data, 182.5);
+    expect(perihelion.x).toBeCloseTo(auToUnits(0.5));
+    expect(aphelion.x).toBeCloseTo(-auToUnits(1.5));
+  });
+
+  it('returns to the same position after one period', () => {
+    const data = { distanceAU: 1, eccentricity: 0.2, orbitalPeriodDays: 365 };
+    const start = orbitPosition(data, 0);
+    const end = orbitPosition(data, 365);
+    expect(end.x).toBeCloseTo(start.x);
+    expect(end.z).toBeCloseTo(start.z);
+  });
+});
+
+describe('planet orbital data', () => {
+  it('defines a valid eccentricity for every planet', () => {
+    for (const planet of PLANETS) {
+      expect(planet.eccentricity).toBeGreaterThanOrEqual(0);
+      expect(planet.eccentricity).toBeLessThan(1);
+    }
   });
 });
 

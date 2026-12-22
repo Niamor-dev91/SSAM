@@ -36,7 +36,7 @@ export class SolarSystem {
 
   addPlanet(data) {
     const body = new CelestialBody(data, { ring: data.hasRings });
-    const orbit = new OrbitLine(data.distanceAU);
+    const orbit = new OrbitLine(data);
     this.group.add(orbit.line);
     this.group.add(body.mesh);
 
@@ -61,7 +61,7 @@ export class SolarSystem {
     this.sun.spin(rotationAngle(elapsedDays, SUN.rotationPeriodDays));
 
     for (const entry of this.planets) {
-      const pos = orbitPosition(entry.data.distanceAU, elapsedDays, entry.data.orbitalPeriodDays);
+      const pos = orbitPosition(entry.data, elapsedDays);
       entry.body.mesh.position.set(pos.x, 0, pos.z);
       entry.body.spin(rotationAngle(elapsedDays, entry.data.rotationPeriodDays));
 
