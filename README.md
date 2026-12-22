@@ -44,6 +44,7 @@ Ouvrir ensuite l’URL affichée par Vite dans le navigateur (par défaut `http:
 - **Barre Espace** : faire défiler les focus caméra (Soleil, planètes, puis Lune de la Terre)
 - **Bouton Focus next** : alternative tactile à la barre Espace sur smartphone
 - **Boutons du bas** : pause/reprise, vitesse de simulation et réinitialisation de la caméra
+- **Échelle réelle** : les astres sont minuscules à vue d’ensemble ; utilise le zoom ou le bouton Focus next pour les approcher
 
 ## Scripts
 

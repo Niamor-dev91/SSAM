@@ -94,7 +94,7 @@ npm run test:watch # Vitest (watch)
 
 ## 7. Connaissances spécifiques au domaine (à ne pas réexpliquer)
 
-- Échelle réelle impraticable : on compresse distances et tailles (constantes dans `config/constants.js`), on documente le facteur d'échelle.
+- Échelle réelle stricte : tailles et distances partagent la même conversion (`AU_KM` et `UNITS_PER_AU` dans `config/constants.js`) ; les corps sont minuscules à vue d’ensemble, utiliser le zoom ou le focus.
 - Orbites elliptiques avec excentricité approximative et Soleil à un foyer ; inclinaisons orbitales ignorées.
 - Lumière : `PointLight` au centre (Soleil) + `AmbientLight` faible. Ombres activées sur le Soleil uniquement si perf OK.
 - Caméra : `PerspectiveCamera` + `OrbitControls` (import depuis `three/addons/`).

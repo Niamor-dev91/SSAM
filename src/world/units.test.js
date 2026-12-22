@@ -9,7 +9,7 @@ import {
   orbitPosition,
   rotationAngle,
 } from './units.js';
-import { UNITS_PER_AU, SUN_RADIUS_UNITS, MIN_VISIBLE_RADIUS } from '../config/constants.js';
+import { AU_KM, UNITS_PER_AU } from '../config/constants.js';
 import { SUN, PLANETS, MOON } from '../config/planets.data.js';
 
 describe('auToUnits', () => {
@@ -27,15 +27,16 @@ describe('sunRelativeRadius', () => {
     // Jupiter's real radius is ~10% of the sun's.
     const jupiter = PLANETS.find((p) => p.name === 'Jupiter');
     const ratio = jupiter.radiusKm / SUN.radiusKm;
-    expect(sunRelativeRadius(jupiter.radiusKm)).toBeCloseTo(SUN_RADIUS_UNITS * ratio);
+    const sunRadius = sunRelativeRadius(SUN.radiusKm);
+    expect(sunRelativeRadius(jupiter.radiusKm)).toBeCloseTo(sunRadius * ratio);
   });
 
-  it('gives the sun itself SUN_RADIUS_UNITS', () => {
-    expect(sunRelativeRadius(SUN.radiusKm)).toBeCloseTo(SUN_RADIUS_UNITS);
+  it('gives the sun its real radius in scene units', () => {
+    expect(sunRelativeRadius(SUN.radiusKm)).toBeCloseTo((SUN.radiusKm / AU_KM) * UNITS_PER_AU);
   });
 
-  it('never goes below the picking floor', () => {
-    expect(sunRelativeRadius(1)).toBe(MIN_VISIBLE_RADIUS);
+  it('uses the same scale for small bodies', () => {
+    expect(sunRelativeRadius(1)).toBeCloseTo((1 / AU_KM) * UNITS_PER_AU);
   });
 
   it('orders planets by real size (Jupiter > Earth > Mercury)', () => {
@@ -47,8 +48,13 @@ describe('sunRelativeRadius', () => {
 
 describe('sunRelativeDistance', () => {
   it('converts the Earth-Moon distance with the sun scale', () => {
-    const expected = (SUN_RADIUS_UNITS * MOON.distanceKm) / SUN.radiusKm;
+    const expected = (MOON.distanceKm / AU_KM) * UNITS_PER_AU;
     expect(sunRelativeDistance(MOON.distanceKm)).toBeCloseTo(expected);
+  });
+
+  it('uses the same scale for radii and distances', () => {
+    expect(sunRelativeRadius(AU_KM)).toBeCloseTo(UNITS_PER_AU);
+    expect(sunRelativeDistance(AU_KM)).toBeCloseTo(UNITS_PER_AU);
   });
 
   it('puts the moon at the real Earth-Moon distance ratio (~60 Earth radii)', () => {
@@ -135,6 +141,14 @@ describe('planet orbital data', () => {
     for (const planet of PLANETS) {
       expect(planet.eccentricity).toBeGreaterThanOrEqual(0);
       expect(planet.eccentricity).toBeLessThan(1);
+    }
+  });
+
+  it('keeps every planet outside the sun at perihelion', () => {
+    const sunRadiusUnits = sunRelativeRadius(SUN.radiusKm);
+    for (const planet of PLANETS) {
+      const perihelionUnits = planet.distanceAU * (1 - planet.eccentricity) * UNITS_PER_AU;
+      expect(perihelionUnits).toBeGreaterThan(sunRadiusUnits);
     }
   });
 });
