@@ -4,6 +4,8 @@ Simulation 3D interactive du système solaire dans le navigateur : le Soleil, le
 
 Construit avec **Three.js**, **Vite** et **JavaScript modulaire**, sans framework.
 
+**Démo en ligne :** [Ouvrir la simulation sur GitHub Pages](https://niamor-dev91.github.io/SSAM/).
+
 ## Fonctionnalités
 
 - Soleil, 8 planètes et Lune de la Terre avec textures
