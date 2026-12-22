@@ -1,21 +1,11 @@
 // Global simulation constants.
-// Real astronomical scales are unusable on screen, so distances and sizes
-// are compressed. The scale factors are documented here on purpose.
-//
-// Sizes use the REAL ratio against the sun (see sunRelativeRadius):
-//   1 scene unit = SUN_RADIUS_KM / SUN_RADIUS_UNITS = 34817 km.
+// Real scale: sizes and distances share one conversion from km/AU to scene units.
+// 1 scene unit = AU_KM / UNITS_PER_AU = 249329.78 km.
 
-/** Scene units per astronomical unit (AU). Distances stay compressed. 1 AU = 600 units. */
+export const AU_KM = 149597870.7;
+
+/** Scene units per astronomical unit (AU). 1 AU = 600 units. */
 export const UNITS_PER_AU = 600;
-
-/**
- * The sun is rendered at this radius; every other body uses the REAL size
- * ratio against the sun (sunRelativeRadius).
- */
-export const SUN_RADIUS_UNITS = 20;
-
-/** Picking floor: below this a body is a dot, but still hoverable. */
-export const MIN_VISIBLE_RADIUS = 0.05;
 
 /**
  * Real-time base: 1 real second = 1 real second = 1/86400 of a day.
@@ -31,12 +21,12 @@ export const DEFAULT_SPEED_MULTIPLIER = 1000;
 
 /** Camera defaults. */
 export const CAMERA_FOV = 55;
-export const CAMERA_NEAR = 1;
+export const CAMERA_NEAR = 0.001;
 export const CAMERA_FAR = 100000;
-export const CAMERA_START_POSITION = [0, 15000, 30000];
+export const CAMERA_START_POSITION = [0, 1000, 2000];
 
 /** OrbitControls tuning: wide zoom range + fast movement. */
-export const CONTROLS_MIN_DISTANCE = 2;
+export const CONTROLS_MIN_DISTANCE = 0.05;
 export const CONTROLS_MAX_DISTANCE = 40000;
 export const CONTROLS_ZOOM_SPEED = 1.4;
 export const CONTROLS_ROTATE_SPEED = 1.0;

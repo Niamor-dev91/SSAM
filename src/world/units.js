@@ -1,23 +1,22 @@
-import { UNITS_PER_AU, SUN_RADIUS_UNITS, MIN_VISIBLE_RADIUS } from '../config/constants.js';
-import { SUN } from '../config/planets.data.js';
+import { AU_KM, UNITS_PER_AU } from '../config/constants.js';
 
-/** Convert a distance in AU to scene units (compressed orbital scale). */
+/** Convert a distance in AU to scene units. */
 export function auToUnits(distanceAU) {
   return distanceAU * UNITS_PER_AU;
 }
 
 /**
- * Real size ratio against the sun, in scene units.
- * radiusUnits = SUN_RADIUS_UNITS * radiusKm / SUN.radiusKm
- * so the sun/planet size ratios are physically correct.
+ * Real radius in scene units.
+ * radiusUnits = radiusKm / AU_KM * UNITS_PER_AU
+ * so sizes and distances share the same scale.
  */
 export function sunRelativeRadius(radiusKm) {
-  return Math.max((SUN_RADIUS_UNITS * radiusKm) / SUN.radiusKm, MIN_VISIBLE_RADIUS);
+  return (radiusKm / AU_KM) * UNITS_PER_AU;
 }
 
-/** Convert a real distance in km to scene units using the sun-relative scale. */
+/** Convert a real distance in km to scene units using the same scale. */
 export function sunRelativeDistance(distanceKm) {
-  return (SUN_RADIUS_UNITS * distanceKm) / SUN.radiusKm;
+  return (distanceKm / AU_KM) * UNITS_PER_AU;
 }
 
 /**

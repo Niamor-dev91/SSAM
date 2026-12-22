@@ -75,7 +75,7 @@ export class CameraRig {
 
   focusDistance(mesh) {
     const radius = mesh.userData?.body?.radius ?? 10;
-    return Math.max(radius * 12, 2);
+    return Math.max(radius * 12, 0.1);
   }
 
   clearFocus() {
