@@ -6,7 +6,7 @@ import { Hud } from './ui/Hud.js';
 import { Controls } from './ui/Controls.js';
 import { Picker } from './ui/Picker.js';
 
-const DEFAULT_FOCUS_LABEL = 'Sun (overview) — press Space to focus a planet';
+const DEFAULT_FOCUS_LABEL = 'Sun (overview) — tap Focus next or press Space';
 
 function bootstrap() {
   const container = document.getElementById('scene-container');
@@ -43,13 +43,14 @@ function bootstrap() {
       hud.setFocus(DEFAULT_FOCUS_LABEL);
     } else {
       app.cameraRig.focusOn(target);
-      hud.setFocus(`${target.label} — Space for next`);
+      hud.setFocus(`${target.label} — tap Focus next or press Space`);
     }
   };
 
   new Controls(controlsElement, {
     onTogglePause: () => app.loop.togglePause(),
     onSpeedChange: (speed) => app.loop.setSpeed(speed),
+    onFocusNext: focusNext,
     onResetCamera: () => {
       app.cameraRig.reset();
       cycler.reset();
