@@ -1,16 +1,18 @@
 import { SPEED_MULTIPLIERS, DEFAULT_SPEED_MULTIPLIER } from '../config/constants.js';
 
 /**
- * Bottom control bar: pause/play, time speed, camera reset.
+ * Bottom control bar: pause/play, time speed, camera focus and reset.
  */
 export class Controls {
-  constructor(container, { onTogglePause, onSpeedChange, onResetCamera }) {
+  constructor(container, { onTogglePause, onSpeedChange, onFocusNext, onResetCamera }) {
     this.onTogglePause = onTogglePause;
     this.onSpeedChange = onSpeedChange;
+    this.onFocusNext = onFocusNext;
     this.onResetCamera = onResetCamera;
 
     container.appendChild(this.buildPauseButton());
     container.appendChild(this.buildSpeedSelect());
+    container.appendChild(this.buildFocusButton());
     container.appendChild(this.buildResetButton());
   }
 
@@ -45,6 +47,16 @@ export class Controls {
     }
     select.addEventListener('change', () => this.onSpeedChange(Number(select.value)));
     return select;
+  }
+
+  buildFocusButton() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'controls__btn';
+    btn.textContent = '🎯 Focus next';
+    btn.setAttribute('aria-label', 'Focus next celestial body');
+    btn.addEventListener('click', () => this.onFocusNext());
+    return btn;
   }
 
   buildResetButton() {

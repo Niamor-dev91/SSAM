@@ -42,6 +42,7 @@ Ouvrir ensuite l’URL affichée par Vite dans le navigateur (par défaut `http:
 - **Flèches du clavier** : déplacer la caméra
 - **Survol d’un astre** : afficher ses informations
 - **Barre Espace** : faire défiler les focus caméra (Soleil, planètes, puis Lune de la Terre)
+- **Bouton Focus next** : alternative tactile à la barre Espace sur smartphone
 - **Boutons du bas** : pause/reprise, vitesse de simulation et réinitialisation de la caméra
 
 ## Scripts
