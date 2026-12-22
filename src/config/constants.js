@@ -23,7 +23,7 @@ export const DEFAULT_SPEED_MULTIPLIER = 1000;
 export const CAMERA_FOV = 55;
 export const CAMERA_NEAR = 0.001;
 export const CAMERA_FAR = 100000;
-export const CAMERA_START_POSITION = [0, 1000, 2000];
+export const CAMERA_START_POSITION = [0, 300, 600];
 
 /** OrbitControls tuning: wide zoom range + fast movement. */
 export const CONTROLS_MIN_DISTANCE = 0.05;
