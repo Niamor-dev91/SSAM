@@ -137,6 +137,13 @@ describe('planet orbital data', () => {
       expect(planet.eccentricity).toBeLessThan(1);
     }
   });
+
+  it('keeps every planet outside the sun at perihelion', () => {
+    for (const planet of PLANETS) {
+      const perihelionUnits = planet.distanceAU * (1 - planet.eccentricity) * UNITS_PER_AU;
+      expect(perihelionUnits).toBeGreaterThan(SUN_RADIUS_UNITS);
+    }
+  });
 });
 
 describe('rotationAngle', () => {
