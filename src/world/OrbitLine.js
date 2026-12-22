@@ -1,17 +1,18 @@
 import * as THREE from 'three';
-import { auToUnits } from './units.js';
+import { ellipsePoint } from './units.js';
 
 /**
- * Visual circular orbit path in the XZ plane.
+ * Visual elliptical orbit path in the XZ plane, with the Sun at one focus.
  */
 export class OrbitLine {
-  constructor(distanceAU) {
-    const radius = auToUnits(distanceAU);
-    const segments = 128;
+  constructor(data) {
+    const segments = 256;
+    const eccentricity = data.eccentricity ?? 0;
     const points = [];
     for (let i = 0; i <= segments; i++) {
-      const angle = (i / segments) * Math.PI * 2;
-      points.push(new THREE.Vector3(radius * Math.cos(angle), 0, radius * Math.sin(angle)));
+      const anomaly = (i / segments) * Math.PI * 2;
+      const { x, z } = ellipsePoint(data.distanceAU, eccentricity, anomaly);
+      points.push(new THREE.Vector3(x, 0, z));
     }
     const geometry = new THREE.BufferGeometry().setFromPoints(points);
     const material = new THREE.LineBasicMaterial({

@@ -32,10 +32,10 @@ src/
   world/                # le système solaire lui-même
     SolarSystem.js      # construit soleil + planètes + orbites à partir des data
     CelestialBody.js    # factory : sphère + matériau + anneau optionnel
-    OrbitLine.js        # cercle d'orbite (LineLoop)
+    OrbitLine.js        # ellipse d'orbite (LineLoop)
   ui/
     Hud.js              # overlay DOM : titre, infos planète survolée
-    Controls.js         # boutons pause / vitesse / reset caméra
+    Controls.js         # boutons pause / vitesse / focus / reset caméra
   styles/
     main.css            # variables CSS, layout, HUD
 ```
@@ -95,7 +95,7 @@ npm run test:watch # Vitest (watch)
 ## 7. Connaissances spécifiques au domaine (à ne pas réexpliquer)
 
 - Échelle réelle impraticable : on compresse distances et tailles (constantes dans `config/constants.js`), on documente le facteur d'échelle.
-- Orbites circulaires simplifiées (pas d'excentricité), plan incliné ignoré sauf mention contraire.
+- Orbites elliptiques avec excentricité approximative et Soleil à un foyer ; inclinaisons orbitales ignorées.
 - Lumière : `PointLight` au centre (Soleil) + `AmbientLight` faible. Ombres activées sur le Soleil uniquement si perf OK.
 - Caméra : `PerspectiveCamera` + `OrbitControls` (import depuis `three/addons/`).
 - Raycasting pour la détection de survol des planètes (jamais de picking par coordonnées écran manuelles).

@@ -28,11 +28,41 @@ export function orbitalAngle(elapsedDays, orbitalPeriodDays) {
   return (2 * Math.PI * elapsedDays) / orbitalPeriodDays;
 }
 
-/** Position on a circular orbit in the XZ plane. */
-export function orbitPosition(distanceAU, elapsedDays, orbitalPeriodDays) {
-  const angle = orbitalAngle(elapsedDays, orbitalPeriodDays);
-  const r = auToUnits(distanceAU);
-  return { x: r * Math.cos(angle), z: r * Math.sin(angle) };
+export function solveKeplerEquation(meanAnomaly, eccentricity) {
+  const fullCircle = 2 * Math.PI;
+  const normalizedMean = ((meanAnomaly % fullCircle) + fullCircle) % fullCircle;
+  let anomaly = normalizedMean;
+
+  for (let i = 0; i < 10; i++) {
+    const delta =
+      (anomaly - eccentricity * Math.sin(anomaly) - normalizedMean) /
+      (1 - eccentricity * Math.cos(anomaly));
+    anomaly -= delta;
+    if (Math.abs(delta) < 1e-10) {
+      break;
+    }
+  }
+
+  return anomaly;
+}
+
+export function ellipsePoint(distanceAU, eccentricity, eccentricAnomaly) {
+  const semiMajorAxis = auToUnits(distanceAU);
+  return {
+    x: semiMajorAxis * (Math.cos(eccentricAnomaly) - eccentricity),
+    z:
+      semiMajorAxis *
+      Math.sqrt(1 - eccentricity ** 2) *
+      Math.sin(eccentricAnomaly),
+  };
+}
+
+/** Position on an elliptical orbit in the XZ plane, with the Sun at one focus. */
+export function orbitPosition(data, elapsedDays) {
+  const eccentricity = data.eccentricity ?? 0;
+  const meanAnomaly = orbitalAngle(elapsedDays, data.orbitalPeriodDays);
+  const eccentricAnomaly = solveKeplerEquation(meanAnomaly, eccentricity);
+  return ellipsePoint(data.distanceAU, eccentricity, eccentricAnomaly);
 }
 
 /** Rotation angle (radians) of a body spinning on its axis. */

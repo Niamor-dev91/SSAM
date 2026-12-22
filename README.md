@@ -9,10 +9,10 @@ Construit avec **Three.js**, **Vite** et **JavaScript modulaire**, sans framewor
 ## Fonctionnalités
 
 - Soleil, 8 planètes et Lune de la Terre avec textures
-- Orbites et rotations calculées à partir des périodes orbitales et de rotation
+- Orbites elliptiques et rotations calculées à partir des périodes orbitales et de rotation
 - Caméra orbitale avec zoom, déplacement et suivi des astres
-- Informations affichées au survol : rayon, distance et période orbitale
-- Focus caméra cyclé avec la barre Espace
+- Informations affichées au survol : rayon, demi-grand axe et période orbitale
+- Focus caméra cyclé avec la barre Espace ou le bouton Focus next
 - Pause/reprise, vitesses de simulation de 1× à 100 000× et réinitialisation de la caméra
 
 ## Stack technique
